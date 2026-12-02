@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JavaScript pour débutants – du cours à la boutique en ligne</title>
+<style>
+:root{--bg:#fff;--ink:#0f172a;--mut:#475569;--line:#e2e8f0;--acc:#4f46e5;--accs:#eef2ff;--code:#f8fafc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column;padding:18px 28px 12px}
+.bar{height:5px;background:var(--line);border-radius:9px;overflow:hidden;flex:none}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4f46e5,#f59e0b,#4f46e5);background-size:200% 100%;animation:sh 3s linear infinite;width:0;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes sh{to{background-position:-200% 0}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+header{flex:none;padding:12px 0 8px}
+.tag{display:inline-block;background:var(--accs);color:var(--acc);font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
+h1{margin:8px 0 6px;font-size:clamp(22px,3vw,36px);line-height:1.15}
+.pts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pts span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 12px;font-size:15px;color:var(--mut);animation:pop .4s both}
+.pts b{color:var(--ink)}
+.anim{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+/* éditeur + aperçu */
+.work{flex:1;min-height:0;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.pane{display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .4s,border-color .4s}
+.pane:hover{box-shadow:0 8px 24px rgba(79,70,229,.1)}
+.pane.pulse{animation:glow .7s}
+@keyframes glow{40%{border-color:var(--acc);box-shadow:0 0 0 4px rgba(79,70,229,.15)}}
+.pane h3{margin:0;padding:8px 14px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:var(--accs);color:var(--acc);flex:none;display:flex;justify-content:space-between;align-items:center}
+.pane h3 a{cursor:pointer;text-transform:none;letter-spacing:0;font-size:12px;opacity:.85}
+.tabs{display:flex;background:#f1f5f9;flex:none}
+.tab{background:transparent;color:var(--mut);border:0;border-radius:0;padding:9px 16px;font:600 13px ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+.tab.on{background:var(--code);color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.edw{position:relative;flex:1;min-height:0;background:var(--code)}
+.edw pre,.edw textarea{position:absolute;inset:0;margin:0;padding:14px;border:0;font:15px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre;tab-size:2;letter-spacing:0;overflow:auto}
+.edw pre{overflow:hidden;pointer-events:none;color:#1e293b}
+.edw textarea{background:transparent;color:transparent;caret-color:#0f172a;resize:none;outline:none;z-index:1}
+.k{color:#7c3aed;font-weight:600}.f{color:#2563eb}.s{color:#047857}.n{color:#d97706}.c{color:#94a3b8;font-style:italic}
+.t{color:#be185d}.a{color:#7c3aed}.p{color:#0369a1}.o{color:#0e7490}.g{color:#b45309;font-weight:600}
+.ex{flex:none;height:140px;overflow:auto;border-top:1px solid var(--line);background:#fffbeb;padding:10px 14px;font-size:15px;line-height:1.5}
+.ex.hint{color:var(--mut);background:#f8fafc}
+.ex>div{animation:pop .3s both}
+.ex code{background:#fff;border:1px solid #fde68a;border-radius:6px;padding:1px 6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:#b45309;font-size:14px}
+.ex p{margin:6px 0 0}
+iframe{flex:1;width:100%;border:0;background:#fff}
+/* diapos de cours */
+.body{flex:1;min-height:0;overflow:auto;padding:4px 2px 14px}
+.c2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.an{display:grid;gap:7px}
+.ar{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:center;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:8px 14px;animation:up .4s both}
+.ar pre,.cb,.ic{margin:0;font:15px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.ar span{font-size:15px;color:var(--mut);line-height:1.4}
+.ar span:before{content:"→ ";color:var(--acc);font-weight:700}
+.cb{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;animation:up .5s both}
+.box h4{margin:0 0 6px;font-size:17px}
+.box p{margin:4px 0;color:var(--mut);font-size:15px;line-height:1.45}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;background:var(--accs);color:var(--acc);padding:7px 10px;font-size:13px}
+.tbl td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cards .box{margin:0;transition:transform .2s,box-shadow .2s}
+.cards .box:hover,.layer:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(79,70,229,.14)}
+.cards .box span{font-size:30px}
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.layer{border:2px solid var(--line);border-radius:16px;padding:18px;animation:up .5s both;transition:all .25s}
+.layer h4{margin:6px 0;font-size:22px}.layer p{margin:4px 0;color:var(--mut);font-size:15px}.layer span{font-size:34px}
+.layer code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:14px}
+.layer.h{border-color:#e34f26;background:#fff5f2}.layer.c{border-color:#264de4;background:#f2f5ff}.layer.j{border-color:#eab308;background:#fffbeb}
+.vb{display:inline-block;border:2px solid var(--acc);border-radius:10px;padding:6px 14px;margin:4px;text-align:center;background:#fff}
+.vb small{display:block;color:var(--acc);font-weight:700}
+.mock{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.mock .mh{background:#f1f5f9;padding:6px 12px;font-size:13px;font-weight:700;color:var(--mut)}
+.mock .mb{padding:10px 14px;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace}
+.tip{margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.5}
+.tip code{background:#fff;border:1px solid #fde68a;border-radius:6px;padding:1px 6px;font-size:14px}
+.steps{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:22px;overflow:auto}
+.st{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:9px;font-size:17px;animation:up .5s both;transition:transform .2s,box-shadow .2s}
+.st:hover{transform:translateX(6px);box-shadow:0 6px 16px rgba(79,70,229,.12)}
+.st em{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.tree{border:1px solid var(--line);border-radius:14px;background:var(--code);padding:16px 22px;font:17px/2 ui-monospace,Menlo,Consolas,monospace;animation:up .6s .2s both}
+.tree small{color:var(--mut);font:14px system-ui}
+.hero{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;overflow:hidden}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,5.4vw,62px);background:linear-gradient(90deg,#4f46e5,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:20px;color:var(--mut);max-width:660px;margin:0}
+.blob{position:absolute!important;border-radius:50%;filter:blur(50px);opacity:.35;z-index:0!important;animation:fl 9s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:#c7d2fe;right:6%;top:8%}.b2{width:260px;height:260px;background:#fde68a;right:22%;bottom:4%;animation-delay:-4s}
+@keyframes fl{to{transform:translate(-40px,30px) scale(1.15)}}
+footer{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;color:var(--mut);font-size:14px}
+button{font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 18px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 14px rgba(79,70,229,.3)}
+button.g2{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+button:disabled{opacity:.35;cursor:default}
+.cf{position:fixed;top:-16px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:9;animation:fall 2.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
+@media(max-width:820px){.work,.steps,.c2,.cards,.layers{grid-template-columns:1fr}.work{grid-template-rows:1.3fr .7fr}.ar{grid-template-columns:1fr}#app{padding:12px}.pts span{font-size:13px}footer>span:nth-child(2){display:none}.ex{height:110px}}
+/* ===== V2 : thème Visual Studio Code ===== */
+header{padding:8px 0 6px}
+h1{margin:6px 0 4px}
+.secs{display:flex;gap:6px;flex-wrap:wrap}
+.sc{font-size:12px;padding:2px 10px;border-radius:99px;background:#f1f5f9;color:#94a3b8;font-weight:600;transition:all .3s}
+.sc.ok{background:#ecfdf5;color:#059669}
+.sc.on{background:var(--acc);color:#fff;transform:scale(1.06)}
+.goal{font-size:15px;color:var(--mut);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tabs{background:#252526}
+.tab{color:#969696}
+.tab.on{background:#1e1e1e;color:#fff;box-shadow:inset 0 2px 0 #007acc}
+.edw{background:#1e1e1e}
+.edw pre{color:#d4d4d4}
+.edw textarea{caret-color:#aeafad}
+.edw textarea::selection{background:rgba(38,79,120,.85)}
+.k{color:#569cd6;font-weight:400}.kc{color:#c586c0}.f{color:#dcdcaa}.s{color:#ce9178}.n{color:#b5cea8}
+.c{color:#6a9955;font-style:italic}.t{color:#569cd6}.sel{color:#d7ba7d}.a{color:#9cdcfe}.p{color:#9cdcfe}.o{color:#9cdcfe}.g{color:#4fc1ff;font-weight:400}
+.ar{background:#fff}
+.ar pre{background:#1e1e1e;color:#d4d4d4;border-radius:8px;padding:8px 12px}
+.cb{background:#1e1e1e;color:#d4d4d4;border:0;border-radius:0}
+.vs{border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(15,23,42,.18);margin-bottom:10px}
+.vh{background:#323233;padding:7px 12px;display:flex;align-items:center;gap:6px;color:#ccc;font:12px ui-monospace,Menlo,Consolas,monospace}
+.vh i{width:10px;height:10px;border-radius:50%;background:#ff5f56}
+.vh i:nth-child(2){background:#ffbd2e}.vh i:nth-child(3){background:#27c93f}
+.vh span{margin-left:10px}
+.ic{background:#1e1e1e;color:#d4d4d4;padding:2px 8px;border-radius:6px;display:inline-block;font-size:14px}
+.ex{height:124px}
+.nb{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-style:normal}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;color:var(--mut)}
+.flow b{background:var(--accs);color:var(--acc);padding:6px 14px;border-radius:99px}
+.cards .box{padding:12px 14px}
+.cards .box .vs{margin:8px 0}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bar"><i id="pg"></i></div>
+  <header id="hd"></header>
+  <div id="main" style="flex:1;min-height:0;display:flex;flex-direction:column"></div>
+  <footer><span id="ct"></span><span> ← →</span><span><button class="g2" id="pv">← Précédent</button> <button id="nx">Suivant →</button></span></footer>
+</div>
+<script>
+/* ============ Outils & coloration du code ============ */
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function sp(k,t){return '<span class="'+k+'">'+esc(t)+'</span>'}
+function tok(c,re,fn){var o='',last=0,m;re.lastIndex=0;while(m=re.exec(c)){o+=esc(c.slice(last,m.index))+fn(m);last=m.index+m[0].length;if(!m[0])re.lastIndex++}return o+esc(c.slice(last))}
+var RJ=/(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(let|const|var|function|return|if|else|for|while|true|false|null|new|this)\b|(\b\d+(?:\.\d+)?\b)|(\.?[A-Za-z_$][\w$]*)(?=\()|(\.[A-Za-z_$][\w$]*)|\b(document|console|window|Math)\b/g;
+function hlJs(c){return tok(c,RJ,function(m){
+ if(m[1])return sp('c',m[1]);if(m[2])return sp('s',m[2]);if(m[3])return sp('k',m[3]);if(m[4])return sp('n',m[4]);
+ if(m[5])return m[5][0]=='.'?'.'+sp('f',m[5].slice(1)):sp('f',m[5]);
+ if(m[6])return '.'+sp('o',m[6].slice(1));return sp('g',m[7])})}
+var RV=/("[^"]*")|(#[0-9a-fA-F]{3,8}\b)|(\b\d+(?:\.\d+)?(?:px|em|rem|%|s|vh|vw)?)|(\b(?:rgba?|translateY|scale)\b)/g;
+function hlCss(c){return c.split('\n').map(function(l){
+ var m,i=l.indexOf('{');
+ if(l.trim().indexOf('/*')==0)return sp('c',l);
+ if(i<0&&(m=l.match(/^(\s*)([\w-]+)(\s*:\s*)(.*)$/)))return esc(m[1])+sp('p',m[2])+esc(m[3])+tok(m[4],RV,function(q){return q[1]?sp('s',q[1]):q[4]?sp('f',q[4]):sp('n',q[0])});
+ if(i>-1)return sp('t',l.slice(0,i))+esc(l.slice(i));
+ return esc(l)}).join('\n')}
+var RH=/(<\!--[\s\S]*?-->)|(<\/?[A-Za-z!][^>]*>?)/g;
+function hlHtml(c){return tok(c,RH,function(m){
+ if(m[1])return sp('c',m[1]);
+ var q=m[2].match(/^(<\/?[\w!-]+)([\s\S]*?)(\/?>?)$/);
+ return sp('t',q[1])+tok(q[2],/("[^"]*")|([\w-]+)(?==)/g,function(z){return z[1]?sp('s',z[1]):sp('a',z[2])})+sp('t',q[3])})}
+function hl(c,l){return l=='html'?hlHtml(c):l=='css'?hlCss(c):hlJs(c)}
+function cb(l,c){return '<pre class="cb">'+hl(c,l)+'</pre>'}
+function ic(l,c){return '<code class="ic">'+hl(c,l)+'</code>'}
+function an(l,rows){return '<div class="an">'+rows.map(function(r,n){return '<div class="ar" style="animation-delay:'+n*.07+'s"><pre>'+hl(r[0],l)+'</pre><span>'+r[1]+'</span></div>'}).join('')+'</div>'}
+function box(t,x,d){return '<div class="box" style="animation-delay:'+(d||0)+'s"><h4>'+t+'</h4>'+x+'</div>'}
+function tbl(h,rows){return '<table class="tbl"><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+
+/* ============ Dictionnaires d'explications (français simple) ============ */
+var T={'!doctype':"Dit au navigateur : « c'est une page HTML5 ».",'html':"La <b>racine</b> de la page.",'head':"Les infos <b>invisibles</b> : titre, liens vers CSS…",'meta':"Info technique (charset = accents).",'title':"Le titre dans l'<b>onglet</b>.",
+'link':"<b>Relie le fichier CSS</b> (style.css) à la page.",'script':"<b>Relie le fichier JavaScript</b> (script.js) à la page. Sans cette ligne, le JS ne tourne pas !",
+'body':"Tout ce qui est <b>visible</b>.",'h1':"Un grand <b>titre</b>.",'h2':"Un <b>titre</b>.",'h3':"Un <b>titre</b>.",'p':"Un <b>paragraphe</b>.",'div':"Une <b>boîte</b> pour regrouper.",'span':"Un <b>bout de texte</b>.",'strong':"Texte en <b>gras</b>.",
+'button':"Un <b>bouton</b> cliquable.",'input':"Un <b>champ</b> à remplir.",'label':"Le <b>texte</b> qui décrit un champ.",'select':"Une liste <b>déroulante</b>.",'option':"Un <b>choix</b> de la liste."};
+var A={'id':"<b>id</b> : un nom <b>unique</b>. En CSS : <b>#nom</b>. En JS : <code>querySelector(\"#nom\")</code>.",'class':"<b>class</b> : un nom réutilisable. En CSS : <b>.nom</b>. JS peut l'ajouter ou l'enlever.",'src':"<b>src</b> : le fichier à charger (ici <b>script.js</b>).",'href':"<b>href</b> : le fichier ou l'adresse visée.",'rel':"<b>rel</b> : « stylesheet » = feuille de style CSS.",'placeholder':"<b>placeholder</b> : texte gris d'aide.",'value':"<b>value</b> : la valeur au départ.",'type':"<b>type</b> : le genre de champ (text, number…)."};
+var CP={'color':"Couleur du <b>texte</b>.",'background':"Couleur de <b>fond</b>.",'font-family':"La <b>police</b>.",'font-size':"La <b>taille</b> du texte.",'font-weight':"L'<b>épaisseur</b> (bold = gras).",'padding':"Espace à l'<b>intérieur</b> de la boîte.",'margin':"Espace à l'<b>extérieur</b> (auto = centré).",'border':"La <b>bordure</b>.",'border-radius':"Coins <b>arrondis</b>.",'box-shadow':"Une <b>ombre</b>.",'width':"La <b>largeur</b>.",'max-width':"Largeur <b>maximum</b>.",'height':"La <b>hauteur</b>.",'display':"Comment l'élément s'affiche. <b>none</b> = caché, <b>block</b> = visible.",'cursor':"Forme de la souris (pointer = main).",'transition':"Changement <b>progressif</b> (en douceur).",'text-align':"<b>Alignement</b> du texte.",'opacity':"La <b>transparence</b>.",'box-sizing':"Calcul de la largeur.",'transform':"<b>Déplace/agrandit</b> l'élément."};
+function selx(s){s=s.trim();
+ if(s.indexOf(',')>-1)return"<b>Groupe</b> : même style pour plusieurs sélecteurs.";
+ if(/^\w+\.[\w-]+/.test(s))return"La balise <b>"+esc(s.split('.')[0])+"</b> qui a <b>aussi</b> la classe <b>."+esc(s.split('.')[1].split(' ')[0])+"</b>. JS peut ajouter/enlever cette classe !";
+ if(s.indexOf(':')>-1)return"<b>Pseudo-classe</b> : style appliqué dans un état précis (ex : :hover = souris dessus).";
+ if(/\s/.test(s))return"<b>Descendant</b> : les éléments à l'intérieur du premier.";
+ if(s[0]=='.')return"<b>Classe</b> : tous les éléments avec <code>class=\""+esc(s.slice(1))+"\"</code>.";
+ if(s[0]=='#')return"<b>Id</b> : l'élément avec <code>id=\""+esc(s.slice(1))+"\"</code>.";
+ return"<b>Balise</b> : toutes les balises &lt;"+esc(s)+"&gt;.";}
+var JX=[
+[/console\.log/,"<b>console.log(…)</b> : écrit un message dans la <b>console</b> (touche F12). Pratique pour vérifier son code."],
+[/alert\(/,"<b>alert(…)</b> : affiche une fenêtre popup avec un message."],
+[/querySelector/,"<b>querySelector(\"#id\")</b> : <b>cherche</b> un élément dans la page (comme en CSS : #id, .classe, balise)."],
+[/addEventListener/,"<b>addEventListener</b> : « <b>quand</b> cet événement arrive, exécute le code entre accolades »."],
+[/["']click["']/,"<b>\"click\"</b> : l'événement « on clique »."],
+[/["']input["']/,"<b>\"input\"</b> : l'événement « on tape une lettre dans le champ »."],
+[/["']mouseover["']/,"<b>\"mouseover\"</b> : la souris <b>arrive</b> sur l'élément."],
+[/["']mouseout["']/,"<b>\"mouseout\"</b> : la souris <b>quitte</b> l'élément."],
+[/function\s+\w+/,"<b>function nom() { }</b> : crée une <b>fonction</b> (une recette) qu'on pourra appeler par son nom."],
+[/function\s*\(/,"<b>function () { }</b> : « le code à exécuter quand l'événement arrive »."],
+[/\breturn\b/,"<b>return</b> : <b>renvoie</b> un résultat, ou <b>arrête</b> la fonction ici."],
+[/\blet\b/,"<b>let</b> : crée une <b>variable</b> = une boîte avec une étiquette pour ranger une valeur."],
+[/\bconst\b/,"<b>const</b> : une boîte dont la valeur ne changera <b>jamais</b>."],
+[/else\s+if/,"<b>else if</b> : « SINON SI cette autre condition est vraie… »."],
+[/\bif\s*\(/,"<b>if</b> : « <b>SI</b> la condition (entre parenthèses) est vraie, fais ce qui est entre accolades »."],
+[/\belse\b/,"<b>else</b> : « <b>SINON</b>, fais ceci à la place »."],
+[/===/,"<b>===</b> : « est <b>égal</b> à » (comparaison). Attention : un seul <b>=</b> sert à ranger une valeur !"],
+[/!==/,"<b>!==</b> : « est <b>différent</b> de »."],
+[/>=|<=|[^=]>[^=]|<[^=]/,"<b>&gt; &lt; &gt;= &lt;=</b> : plus grand, plus petit, plus grand ou égal, plus petit ou égal."],
+[/&&/,"<b>&amp;&amp;</b> : « ET » : les deux conditions doivent être vraies."],
+[/\|\|/,"<b>||</b> : « OU » : il suffit qu'une condition soit vraie."],
+[/\.value/,"<b>.value</b> : ce que l'utilisateur a <b>tapé</b> dans le champ (toujours du texte !)."],
+[/Number\(/,"<b>Number(…)</b> : transforme un texte en <b>nombre</b> pour pouvoir calculer."],
+[/toFixed/,"<b>.toFixed(2)</b> : garde 2 chiffres après la virgule."],
+[/textContent/,"<b>.textContent</b> : le <b>texte</b> affiché. On peut le lire ou le changer."],
+[/innerHTML/,"<b>.innerHTML</b> : le contenu <b>HTML</b> de l'élément (on peut y mettre des balises)."],
+[/classList\.toggle/,"<b>classList.toggle(\"nom\")</b> : <b>ajoute</b> la classe si elle n'y est pas, <b>l'enlève</b> si elle y est. Le CSS fait le reste !"],
+[/classList\.(add|remove)/,"<b>classList.add / remove</b> : ajoute ou enlève une classe CSS."],
+[/\.style\./,"<b>.style.xxx</b> : change <b>directement</b> un style CSS (color, background…)."],
+[/\+=|\+\+/,"<b>+=</b> ou <b>++</b> : <b>ajoute</b> à la valeur de la variable."],
+[/[a-z]+\s*=\s*[^=]/,"<b>=</b> : <b>range</b> la valeur de droite dans la boîte de gauche."]
+];
+function exJs(v,p){var l=lineAt(v,p).l.trim();if(!l)return null;
+ if(l.indexOf('//')==0)return'<code>// commentaire</code><p>Une note pour les humains : le navigateur l\'<b>ignore</b>.</p>';
+ var o='<code>'+esc(l)+'</code>',n=0;
+ JX.forEach(function(r){if(n<3&&r[0].test(l)){o+='<p>→ '+r[1]+'</p>';n++}});
+ if(!n)o+=/^[}\)\];\s]+$/.test(l)?'<p>→ On <b>ferme</b> le bloc de code.</p>':'<p>→ Une instruction. Les calculs : <b>+ − * /</b>.</p>';
+ return o}
+function lineAt(v,p){var a=v.lastIndexOf('\n',p-1)+1,b=v.indexOf('\n',p);if(b<0)b=v.length;return{l:v.slice(a,b),off:p-a}}
+function exHtml(v,p){var x=lineAt(v,p),l=x.l;if(!l.trim())return null;
+ if(l.indexOf('<'+'!--')>-1)return'<code>&lt;!-- --&gt;</code><p>Commentaire HTML : ignoré.</p>';
+ var r=/<(\/?)([\w!]+)[^>]*>?/g,m,pick=null,first=null;
+ while(m=r.exec(l)){if(!first)first=m;if(x.off>=m.index&&x.off<=m.index+m[0].length){pick=m;break}}
+ pick=pick||first;if(!pick)return'<code>texte</code><p>Du <b>contenu</b> affiché dans la page.</p>';
+ var tag=pick[2].toLowerCase(),o='<code>'+esc(pick[0].trim())+'</code>';
+ if(pick[1])return o+'<p>Balise <b>fermante</b>.</p>';
+ o+='<p>'+(T[tag]||'Une balise HTML.')+'</p>';
+ var ar=/([\w-]+)="([^"]*)"/g,q;
+ while(q=ar.exec(pick[0])){var s=pick.index+q.index;if(x.off>=s&&x.off<=s+q[0].length&&A[q[1]])o+='<p>→ '+A[q[1]]+'</p>'}
+ return o}
+function exCss(v,p){var l=lineAt(v,p).l.trim();if(!l)return null;
+ if(l.indexOf('/*')==0)return'<code>/* */</code><p>Commentaire CSS : ignoré.</p>';
+ if(l=='}')return'<code>}</code><p>Fin de la règle.</p>';
+ if(l.indexOf('{')>-1)return'<code>'+esc(l.split('{')[0].trim())+' { }</code><p>'+selx(l.split('{')[0])+'</p>';
+ var m=l.match(/^([\w-]+)\s*:\s*(.*?);?$/);if(!m)return null;
+ return'<code>'+esc(m[1]+': '+m[2])+'</code><p>'+(CP[m[1]]||'Une propriété CSS.')+'</p>'}
+
+/* ============ Pages de départ ============ */
+function H(b){return '<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="UTF-8">\n  <title>Mon site dynamique</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n'+b+'\n\n  <script src="script.js"><\/script>\n</body>\n</html>'}
+var CC=`body {
+  font-family: system-ui, sans-serif;
+  background: #f1f5f9;
+  padding: 20px;
+}
+.carte {
+  background: white;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(15,23,42,.1);
+}
+label {
+  display: block;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  padding: 9px;
+  margin: 6px 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #4f46e5;
+  color: white;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}`;
+var FORM='  <div class="carte">\n    <h2>Facture Client</h2>\n    <label>Nom du client</label>\n    <input id="nom" placeholder="Ex : Sara">\n    <label>Quantité</label>\n    <input id="qte" type="number" value="2">\n    <label>Prix unitaire (DH)</label>\n    <input id="prix" type="number" value="150">\n    <button id="btn-calcul">Calculer le total</button>\n    <p>Total : <strong id="total" style="font-size:22px;color:#4f46e5">0</strong> DH</p>\n  </div>';
+
+/* ============ Diapositives (25) ============ */
+var O=[
+/* 1 */ {hero:1,tag:"Séance TP · HTML + CSS + JavaScript",t:"JavaScript : rendez votre site vivant",p:"Vous savez faire le squelette (HTML) et le design (CSS). Aujourd'hui, on ajoute le cerveau : le site réagit quand on clique, on écrit ou on choisit."},
+
+/* 2 */ {tag:"Comprendre",t:"Trois langages, trois métiers",
+pts:[`<b>HTML</b> : la structure`,`<b>CSS</b> : l'apparence`,`<b>JS</b> : le comportement`],
+h:'<div class="layers">'
++'<div class="layer h"><span>🧱</span><h4>HTML</h4><p>Le <b>squelette</b> : titres, textes, boutons, champs.</p><p>Fichier : <code>index.html</code></p></div>'
++'<div class="layer c" style="animation-delay:.1s"><span>🎨</span><h4>CSS</h4><p>La <b>décoration</b> : couleurs, tailles, positions.</p><p>Fichier : <code>style.css</code></p></div>'
++'<div class="layer j" style="animation-delay:.2s"><span>⚡</span><h4>JavaScript</h4><p>Le <b>cerveau</b> : il réagit aux actions et change la page.</p><p>Fichier : <code>script.js</code></p></div></div>'
++'<div class="tip">🏠 <b>Image simple :</b> HTML = les murs et les pièces · CSS = la peinture et la déco · <b>JavaScript = l\'électricité</b> : on appuie sur l\'interrupteur et la lumière s\'allume.</div>'
++'<div class="c2" style="margin-top:12px"><div class="box"><h4>❌ Sans JavaScript</h4><p>La page ne bouge jamais. Pour changer quelque chose, il faut recharger toute la page.</p></div><div class="box"><h4>✅ Avec JavaScript</h4><p>La page <b>réagit tout de suite</b> : un total qui se calcule, un message d\'erreur, un menu qui s\'ouvre.</p></div></div>'},
+
+/* 3 */ {tag:"Pourquoi apprendre JS ?",t:"Vous utilisez JavaScript tous les jours",
+pts:[`Chaque exemple = <b>un événement + une action</b>`],
+h:'<div class="cards">'
++[['👍','Le bouton « J\'aime »','Le compteur monte <b>sans recharger</b> la page.'],['🔑','Mot de passe','« Trop court ! » apparaît en rouge <b>pendant que vous tapez</b>.'],['🛒','Panier d\'achat','Le total <b>se recalcule</b> quand on change la quantité.'],['🌙','Mode sombre','Un clic change <b>toutes les couleurs</b> du site.'],['🍔','Menu / FAQ','Un bloc <b>s\'ouvre et se ferme</b> au clic.'],['✅','Formulaire','Vérifie « email valide ? » <b>avant</b> l\'envoi.']].map(function(c,n){return '<div class="box" style="animation-delay:'+n*.07+'s"><span>'+c[0]+'</span><h4>'+c[1]+'</h4><p>'+c[2]+'</p></div>'}).join('')
++'</div><div class="tip">🎯 Dans cette séance, vous allez <b>programmer</b> plusieurs de ces comportements, étape par étape.</div>'},
+
+/* 4 */ {steps:1,tag:"Étape 1 · Préparer le projet",t:"Créer le dossier et les 3 fichiers",
+items:['Créez un dossier <b>mon-projet</b>','Ouvrez-le avec <b>VS Code</b>','Créez <b>index.html</b> : la structure','Créez <b>style.css</b> : le style','Créez <b>script.js</b> : le comportement','Les 3 fichiers dans le <b>même dossier</b>'],
+side:'<div class="tree">📁 mon-projet<br>&nbsp;&nbsp;├─ 📄 index.html <small>← HTML</small><br>&nbsp;&nbsp;├─ 🎨 style.css <small>← CSS</small><br>&nbsp;&nbsp;└─ ⚡ script.js <small>← JavaScript</small></div><div class="tip">💡 Ouvrez <b>index.html</b> dans le navigateur (double-clic), <b>F5 ou (Ctrl + S)</b> après chaque modification.</div>'},
+
+/* 5 */ {tag:"Étape 2 · Le lien",t:"Relier JavaScript à la page",tab:'html',
+pts:[`<b>&lt;script src="script.js"&gt;</b>`,`Placé à la <b>fin du body</b>`,`Supprimez cette ligne : le JS s'arrête !`,`Changez le texte entre guillemets`],
+h:H('  <h1 id="titre">Bonjour HTML</h1>\n  <p>Ce texte est écrit dans index.html.</p>'),
+css:CC,
+c:`// Ce fichier est relié à la page par la balise <\x73cript>
+let titre = document.querySelector("#titre");
+
+titre.textContent = "Bonjour, je suis changé par JavaScript !";
+titre.style.color = "#db2777";`},
+
+/* 6 */ {tag:"Cours · Première commande",t:"Parler au navigateur : la console",
+pts:[`<b>F12</b> → onglet Console`,`<b>console.log</b> : écrire un message`,`<b>//</b> : un commentaire`],
+h:'<div class="c2"><div>'+an('js',[['console.log("Bonjour");','Écrit « Bonjour » dans la <b>console</b> (invisible pour le visiteur).'],['alert("Bienvenue !");','Affiche une <b>fenêtre popup</b> au visiteur.'],['// Ceci est un commentaire','Une <b>note</b> pour vous. Le navigateur l\'ignore.'],['console.log(2 + 3);','JS sait aussi <b>calculer</b> : affiche 5.']])
++'</div><div><div class="mock"><div class="mh">🔍 Console du navigateur (F12)</div><div class="mb">› Bonjour<br>› 5</div></div>'
++'<div class="tip">💡 La console est votre <b>meilleur ami</b> : elle affiche aussi les <b>erreurs</b> en rouge, avec le numéro de ligne.</div></div></div>'},
+
+/* 7 */ {tag:"Cours · Les variables",t:"Une variable = une boîte avec une étiquette",
+pts:[`<b>let</b> : créer une variable`,`Texte → <b>"guillemets"</b>`,`Nombre → <b>sans guillemets</b>`],
+h:'<div class="c2"><div>'+an('js',[['let nom = "Sara";','Crée la boîte <b>nom</b> et y met le texte Sara.'],['let age = 20;','Un <b>nombre</b> : pas de guillemets.'],['let inscrit = true;','Vrai ou faux (<b>true / false</b>).'],['age = 21;','On peut <b>changer</b> le contenu plus tard.'],['const pays = "Maroc";','<b>const</b> : boîte verrouillée.']])
++'<div style="margin-top:12px"><span class="vb"><small>nom</small>"Sara"</span><span class="vb"><small>age</small>20</span><span class="vb"><small>inscrit</small>true</span></div></div><div>'
++box('Les 3 types à connaître',tbl(['Type','Exemple'],[['Texte (string)','<code>"Bonjour"</code>'],['Nombre (number)','<code>150</code> <code>3.5</code>'],['Booléen','<code>true</code> / <code>false</code>']]))
++box('Règles pour le nom','<p>Pas d\'espace ni d\'accent · pas de chiffre au début · majuscule au 2ᵉ mot : <code>prixTotal</code></p>',.1)+'</div></div>'},
+
+/* 8 */ {tag:"Exemple concret · Variables",t:"Une variable change le texte de la page",tab:'js',
+pts:[`Changez <b>prenom</b>, <b>ville</b>, <b>age</b>`,`<b>+</b> colle des textes ensemble`,`Un seul changement, toute la page suit !`],
+h:H('  <div class="carte">\n    <h2 id="titre"></h2>\n    <p id="infos"></p>\n  </div>'),css:CC,
+c:`let prenom = "Sara";
+let ville = "Rabat";
+let age = 20;
+
+document.querySelector("#titre").textContent = "Bonjour " + prenom + " !";
+document.querySelector("#infos").textContent = prenom + " a " + age + " ans et habite à " + ville + ".";`},
+
+/* 9 */ {tag:"Exemple concret · Calculs",t:"Calculer le prix TTC en un clic",tab:'js',
+pts:[`<b>+ − * /</b> : les 4 opérations`,`<b>Number()</b> : texte → nombre`,`<b>toFixed(2)</b> : 2 décimales`,`TVA 20 % = <b>× 1.2</b>`],
+h:H('  <div class="carte">\n    <h2>Prix TTC</h2>\n    <label>Prix unitaire (DH)</label>\n    <input id="prix" type="number" value="100">\n    <label>Quantité</label>\n    <input id="qte" type="number" value="3">\n    <button id="calculer">Calculer</button>\n    <p id="resultat" style="font-size:20px;font-weight:bold;color:#4f46e5"></p>\n  </div>'),css:CC,
+c:`let bouton = document.querySelector("#calculer");
+
+bouton.addEventListener("click", function () {
+  let prix = Number(document.querySelector("#prix").value);
+  let quantite = Number(document.querySelector("#qte").value);
+
+  let ht = prix * quantite;
+  let ttc = ht * 1.2;
+
+  document.querySelector("#resultat").textContent = "Total TTC : " + ttc.toFixed(2) + " DH";
+});`},
+
+/* 10 */ {tag:"Cours · Les fonctions",t:"Une fonction = une recette réutilisable",
+pts:[`<b>function</b> : créer la recette`,`<b>( )</b> : les ingrédients`,`<b>return</b> : le plat final`],
+h:'<div class="c2"><div>'+an('js',[['function direBonjour(prenom) {','On crée la fonction <b>direBonjour</b>. Elle reçoit un <b>prénom</b>.'],['  return "Bonjour " + prenom;','Elle <b>renvoie</b> le résultat.'],['}','Fin de la recette.'],['direBonjour("Sara");','On <b>appelle</b> la fonction → « Bonjour Sara »'],['direBonjour("Ali");','Même recette, autre ingrédient → « Bonjour Ali »']])
++'</div><div>'+box('☕ Comme une machine à café','<p>On appuie sur un bouton (<b>appel</b>), on met un ingrédient (<b>paramètre</b>), et elle sert une boisson (<b>return</b>).</p>')
++box('Pourquoi ?','<p>On écrit le code <b>une seule fois</b> et on l\'utilise <b>autant de fois</b> qu\'on veut. Moins de code, moins d\'erreurs.</p>',.1)+'</div></div>'},
+
+/* 11 */ {tag:"Exemple concret · Fonctions",t:"Une fonction, trois boutons",tab:'js',
+pts:[`<b>colorier(couleur)</b> sert 3 fois`,`Ajoutez un bouton <b>jaune</b> !`],
+h:H('  <div class="carte">\n    <h2>Choisis une couleur</h2>\n    <div id="boite">Ma boîte</div>\n    <button id="rouge">Rouge</button>\n    <button id="vert">Vert</button>\n    <button id="bleu">Bleu</button>\n  </div>'),
+css:CC+`
+#boite {
+  height: 90px;
+  border-radius: 12px;
+  background: #e2e8f0;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  color: white;
+  font-weight: bold;
+}`,
+c:`let boite = document.querySelector("#boite");
+
+function colorier(couleur) {
+  boite.style.background = couleur;
+  boite.textContent = "Couleur : " + couleur;
+}
+
+document.querySelector("#rouge").addEventListener("click", function () {
+  colorier("#ef4444");
+});
+document.querySelector("#vert").addEventListener("click", function () {
+  colorier("#22c55e");
+});
+document.querySelector("#bleu").addEventListener("click", function () {
+  colorier("#3b82f6");
+});`},
+
+/* 12 */ {tag:"Cours · Les conditions",t:"Prendre une décision : if / else",
+pts:[`<b>if</b> : SI`,`<b>else</b> : SINON`,`<b>===</b> : comparer`],
+h:'<div class="c2"><div>'+an('js',[['let age = 20;','On range l\'âge dans une boîte.'],['let message = "";','Une boîte vide pour le <b>résultat</b>.'],['if (age >= 18) {','<b>SI</b> l\'âge est supérieur ou égal à 18…'],['  message = "Majeur";','…<b>alors</b> on fait ceci.'],['} else {','<b>SINON</b>…'],['  message = "Mineur";','…on fait cela.'],['}','Fin de la décision.']])
++'<div class="tip">🚦 Comme un <b>feu</b> : SI c\'est vert on passe, SINON on s\'arrête.</div></div><div>'
++box('Les comparaisons',tbl(['Signe','Veut dire'],[['<code>===</code>','égal à'],['<code>!==</code>','différent de'],['<code>&gt;</code> <code>&lt;</code>','plus grand / petit'],['<code>&gt;=</code> <code>&lt;=</code>','plus grand ou égal / petit ou égal'],['<code>&amp;&amp;</code>','ET (les deux vrais)'],['<code>||</code>','OU (un des deux)']]))+'</div></div>'},
+
+/* 13 */ {tag:"Exemple concret · Conditions",t:"Autoriser ou refuser l'accès",tab:'js',
+pts:[`Essayez <b>12</b>, <b>18</b>, <b>30</b>`,`Changez 18 en <b>21</b>`],
+h:H('  <div class="carte">\n    <h2>Quel âge as-tu ?</h2>\n    <input id="age" type="number" value="16">\n    <button id="verifier">Vérifier</button>\n    <p id="msg" style="font-size:18px;font-weight:bold"></p>\n  </div>'),css:CC,
+c:`document.querySelector("#verifier").addEventListener("click", function () {
+  let age = Number(document.querySelector("#age").value);
+  let msg = document.querySelector("#msg");
+
+  if (age >= 18) {
+    msg.textContent = "✅ Accès autorisé";
+    msg.style.color = "green";
+  } else {
+    msg.textContent = "⛔ Accès refusé (moins de 18 ans)";
+    msg.style.color = "red";
+  }
+});`},
+
+/* 14 */ {tag:"Cours · Les événements",t:"Un événement = quelque chose qui arrive",
+pts:[`<b>Quand</b> ça arrive → <b>alors</b> je fais`,`Comme une sonnette 🔔`],
+h:'<div class="c2"><div>'+box('Les événements les plus utiles',tbl(['Événement','Quand ?'],[['<code>"click"</code>','on clique'],['<code>"input"</code>','on tape une lettre'],['<code>"change"</code>','on change un choix'],['<code>"mouseover"</code>','la souris arrive dessus'],['<code>"mouseout"</code>','la souris part'],['<code>"submit"</code>','on envoie le formulaire']]))
++'</div><div>'+an('js',[['bouton.addEventListener(','Sur le <b>bouton</b>, écoute…'],['  "click",','…l\'événement <b>clic</b>…'],['  function () {','…et <b>alors</b> exécute :'],['    alert("Merci !");','le code à faire.'],['  }',''],[');','Fin.']])
++'<div class="tip">🔔 <b>Sonnette :</b> quand quelqu\'un sonne (événement), j\'ouvre la porte (code).</div></div></div>'},
+
+/* 15 */ {tag:"Exemple concret · Événements",t:"Le site réagit en direct",tab:'js',
+pts:[`Tapez dans le champ : <b>"input"</b>`,`Passez la souris : <b>"mouseover"</b>`],
+h:H('  <div class="carte">\n    <input id="nom" placeholder="Tapez votre prénom">\n    <h2 id="apercu">Bonjour 👋</h2>\n    <div id="survol">Passez la souris ici</div>\n  </div>'),
+css:CC+`
+#survol {
+  background: #e0e7ff;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  transition: background .3s;
+}`,
+c:`let champ = document.querySelector("#nom");
+let apercu = document.querySelector("#apercu");
+
+champ.addEventListener("input", function () {
+  apercu.textContent = "Bonjour " + champ.value + " 👋";
+});
+
+let boite = document.querySelector("#survol");
+
+boite.addEventListener("mouseover", function () {
+  boite.style.background = "#fde68a";
+  boite.textContent = "La souris est dessus 🐭";
+});
+boite.addEventListener("mouseout", function () {
+  boite.style.background = "#e0e7ff";
+  boite.textContent = "Passez la souris ici";
+});`},
+
+/* 16 */ {tag:"Cours · Modifier la page",t:"Les 4 façons de changer la page",
+pts:[`La meilleure : <b>classList.toggle</b>`,`JS met une classe → le <b>CSS</b> fait le design`],
+h:'<div class="c2"><div>'+box('Les outils de modification',tbl(['Code','Effet'],[['<code>.textContent</code>','change le <b>texte</b>'],['<code>.innerHTML</code>','change le texte <b>avec des balises</b>'],['<code>.style.color</code>','change un <b>style</b> directement'],['<code>.classList.toggle("x")</code>','<b>ajoute / enlève</b> une classe CSS']]))
++'</div><div>'+box('Le trio HTML + CSS + JS','<p><b>HTML</b></p>'+cb('html','<body>')+'<p><b>CSS</b> (le design de la classe)</p>'+cb('css','body.sombre {\n  background: #0f172a;\n}')+'<p><b>JavaScript</b> (met / enlève la classe)</p>'+cb('js','document.body.classList.toggle("sombre");'))+'</div></div>'},
+
+/* 17 */ {tag:"Exemple concret · HTML + CSS + JS",t:"Mode sombre en 3 lignes de JS",tab:'css',
+pts:[`<b>HTML</b> : le bouton`,`<b>CSS</b> : le look <b>.sombre</b>`,`<b>JS</b> : ajoute / enlève la classe`,`Changez les couleurs dans l'onglet CSS`],
+h:H('  <div class="carte">\n    <h2>Mon site</h2>\n    <p>Cliquez sur le bouton pour changer de thème.</p>\n    <button id="theme">🌙 Changer de thème</button>\n  </div>'),
+css:CC+`
+body {
+  transition: background .4s;
+}
+body.sombre {
+  background: #0f172a;
+}
+body.sombre .carte {
+  background: #1e293b;
+  color: #f1f5f9;
+}`,
+c:`let bouton = document.querySelector("#theme");
+
+bouton.addEventListener("click", function () {
+  document.body.classList.toggle("sombre");
+});`},
+
+/* 18 */ {tag:"Exemple concret · Compteur",t:"Un compteur : likes, panier, stock…",tab:'js',
+pts:[`<b>compteur</b> garde le nombre en mémoire`,`<b>+= 1</b> est un raccourci de <b>compteur = compteur + 1</b>`,`Ajoutez un bouton <b>+10</b>`],
+h:H('  <div class="carte" style="text-align:center">\n    <h2>Panier : articles</h2>\n    <div id="nombre">0</div>\n    <button id="moins">−</button>\n    <button id="plus">+</button>\n    <button id="zero">Vider</button>\n  </div>'),
+css:CC+`
+#nombre {
+  font-size: 64px;
+  font-weight: bold;
+  color: #4f46e5;
+  margin: 10px 0 16px;
+}`,
+c:`let compteur = 0;
+let affichage = document.querySelector("#nombre");
+
+function afficher() {
+  affichage.textContent = compteur;
+}
+
+document.querySelector("#plus").addEventListener("click", function () {
+  compteur = compteur + 1;
+  afficher();
+});
+document.querySelector("#moins").addEventListener("click", function () {
+  compteur = compteur - 1;
+  afficher();
+});
+document.querySelector("#zero").addEventListener("click", function () {
+  compteur = 0;
+  afficher();
+});`},
+
+/* 19 */ {tag:"Exemple concret · Afficher / cacher",t:"Une FAQ qui s'ouvre au clic",tab:'js',
+pts:[`CSS : <b>.reponse</b> est cachée (<b>display: none</b>)`,`JS : <b>toggle("ouvert")</b> la montre`,`Regardez l'onglet CSS !`],
+h:H('  <div class="carte">\n    <h2>FAQ</h2>\n    <div class="question" id="q1">❓ C\'est quoi JavaScript ?</div>\n    <div class="reponse" id="r1">Le langage qui rend un site interactif.</div>\n    <div class="question" id="q2">❓ Faut-il être fort en maths ?</div>\n    <div class="reponse" id="r2">Non ! Des calculs simples suffisent.</div>\n  </div>'),
+css:CC+`
+.question {
+  background: #eef2ff;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.reponse {
+  display: none;
+  padding: 10px 12px;
+  color: #475569;
+}
+.reponse.ouvert {
+  display: block;
+}`,
+c:`document.querySelector("#q1").addEventListener("click", function () {
+  document.querySelector("#r1").classList.toggle("ouvert");
+});
+
+document.querySelector("#q2").addEventListener("click", function () {
+  document.querySelector("#r2").classList.toggle("ouvert");
+});`},
+
+/* 20 */ {tag:"Cours · Dépanner",t:"Les 6 erreurs classiques des débutants",
+pts:[`Le bandeau rouge ⚠ de l'aperçu affiche l'erreur`,`Lisez le message : il donne la <b>ligne</b>`],
+h:box('',tbl(['❌ Faux','✅ Juste','Pourquoi ?'],[
+[ic('js','document.queryselector("#btn")'),ic('js','document.querySelector("#btn")'),'JS distingue <b>majuscules / minuscules</b>.'],
+[ic('js','querySelector("btn")'),ic('js','querySelector("#btn")'),'<b>#</b> pour un id, <b>.</b> pour une classe.'],
+[ic('js','let nom = Sara;'),ic('js','let nom = "Sara";'),'Un texte va entre <b>guillemets</b>.'],
+[ic('js','let age = champ;'),ic('js','let age = champ.value;'),'<b>.value</b> récupère ce qui est tapé.'],
+[ic('js','if (age = 18)'),ic('js','if (age === 18)'),'<b>=</b> range, <b>===</b> compare.'],
+[ic('html','<script src="scrip.js"><\/script>'),ic('html','<script src="script.js"><\/script>'),'Mauvais nom de fichier : le JS <b>ne tourne pas</b>.']]))
++'<div class="tip">🔎 <b>Méthode :</b> 1) regarder le bandeau rouge ⚠ · 2) lire le message · 3) chercher la ligne concernée · 4) corriger · 5) F5.</div>'},
+
+/* 21 */ {tag:"TP · Étape 1 sur 3",t:"Calculer le total de la facture",tab:'js',
+pts:[`Remplacez chaque <b>___</b>`,`Cliquez sur une ligne pour l'aide`,`Test : 2 × 150 = <b>300</b>`],
+h:H(FORM),css:CC,
+c:`// TP 1 : calculer le total de la facture
+
+// 1. On cible le bouton
+let bouton = document.querySelector("#btn-calcul");
+
+// 2. On écoute le clic
+bouton.addEventListener("click", function () {
+
+  // 3. On récupère les nombres tapés
+  let quantite = Number(document.querySelector("#qte").value);
+  let prix = ___;          // ← comme la ligne au-dessus, avec #prix
+
+  // 4. On calcule
+  let total = ___;         // ← quantite multiplié par prix
+
+  // 5. On affiche
+  document.querySelector("#total").textContent = ___;   // ← total
+});`},
+
+/* 22 */ {tag:"TP · Étape 2 sur 3",t:"Appliquer une remise de 10 %",tab:'js',
+pts:[`Remplacez chaque <b>___</b>`,`Montant <b>&gt; 500</b> → remise`,`Testez <b>600</b> puis <b>300</b>`],
+h:H('  <div class="carte">\n    <h2>Remise</h2>\n    <label>Montant (DH)</label>\n    <input id="montant" type="number" value="600">\n    <button id="btn-remise">Calculer</button>\n    <p id="remise" style="font-weight:bold"></p>\n    <p>À payer : <strong id="apayer" style="font-size:22px;color:#4f46e5">0</strong> DH</p>\n  </div>'),css:CC,
+c:`// TP 2 : 10% de remise si le montant dépasse 500 DH
+
+let bouton = document.querySelector("#btn-remise");
+let infoRemise = document.querySelector("#remise");
+let aPayer = document.querySelector("#apayer");
+
+bouton.addEventListener("click", function () {
+  let montant = Number(document.querySelector("#montant").value);
+  let final = montant;
+
+  if (___) {                       // ← condition : montant plus grand que 500
+    final = montant * 0.9;
+    infoRemise.textContent = "Remise de 10% appliquée !";
+    infoRemise.style.color = "green";
+  } else {
+    infoRemise.textContent = "Pas de remise";
+    infoRemise.style.color = "red";
+  }
+
+  aPayer.textContent = ___;        // ← afficher final
+});`},
+
+/* 23 */ {tag:"TP · Étape 3 sur 3",t:"Valider le paiement",tab:'js',
+pts:[`Nom <b>vide</b> → erreur rouge`,`Sinon → <b>"Payé par …"</b> en vert`,`Bonus : bouton vert`],
+h:H('  <div class="carte">\n    <h2>Validation</h2>\n    <label>Nom du client</label>\n    <input id="nom" placeholder="Ex : Sara">\n    <p>Statut : <strong id="statut" style="color:#b45309">⏳ En attente</strong></p>\n    <button id="btn-payer">Payer maintenant</button>\n  </div>'),css:CC,
+c:`// TP 3 : valider le paiement
+
+let bouton = document.querySelector("#btn-payer");
+let statut = document.querySelector("#statut");
+
+bouton.addEventListener("click", function () {
+  let nomClient = document.querySelector("#nom").value;
+
+  if (nomClient === ___) {         // ← le nom est vide : ""
+    statut.textContent = "Erreur : nom manquant !";
+    statut.style.color = "red";
+  } else {
+    statut.textContent = "✅ Payé par " + ___;   // ← le nom du client
+    statut.style.color = "green";
+    // BONUS : colorier le bouton en vert
+    ___.style.backgroundColor = "green";
+  }
+});`},
+
+/* 24 */ {tag:"TP · Solution complète",t:"Tout ensemble : une vraie mini-application",tab:'js',last:1,
+pts:[`<b>HTML</b> + <b>CSS</b> + <b>JS</b> réunis`,`Testez avec 600 puis 300 DH`,`Félicitations 🎉`],
+h:H('  <div class="carte">\n    <h2>Paiement</h2>\n    <label>Nom du client</label>\n    <input id="nom" placeholder="Ex : Sara">\n    <label>Montant (DH)</label>\n    <input id="montant" type="number" value="600">\n    <button id="btn-payer">Valider le paiement</button>\n    <p id="detail" style="color:#475569"></p>\n    <p id="statut" style="font-weight:bold;color:#b45309">⏳ En attente</p>\n  </div>'),css:CC,
+c:`let bouton = document.querySelector("#btn-payer");
+let statut = document.querySelector("#statut");
+let detail = document.querySelector("#detail");
+
+bouton.addEventListener("click", function () {
+  let nom = document.querySelector("#nom").value;
+  let montant = Number(document.querySelector("#montant").value);
+
+  if (nom === "") {
+    statut.textContent = "Erreur : nom manquant !";
+    statut.style.color = "red";
+    return;
+  }
+
+  let total = montant;
+  if (montant > 500) {
+    total = montant * 0.9;
+    detail.textContent = "Remise de 10% appliquée";
+  } else {
+    detail.textContent = "Pas de remise";
+  }
+
+  statut.textContent = "✅ Payé par " + nom + " : " + total + " DH";
+  statut.style.color = "green";
+  bouton.style.backgroundColor = "green";
+});`},
+
+/* 25 */ {steps:1,tag:"Fin de la séance",t:"Les 4 réflexes pour rendre un site dynamique",
+items:['<b>1. Cibler</b> : <code>querySelector("#id")</code>','<b>2. Écouter</b> : <code>addEventListener("click", …)</code>','<b>3. Récupérer</b> : <code>.value</code> (lire un champ)','<b>4. Modifier</b> : <code>.textContent</code>, <code>.style</code>, <code>classList.toggle</code>','Avec <b>if</b> pour décider et <b>function</b> pour réutiliser','Prochaine séance : listes et boucles'],
+side:'<div class="tree">🎯 <b>En économie / gestion</b><br>✅ Valider un paiement<br>✅ Calculer TVA et remises<br>✅ Vérifier un stock<br>✅ Quiz interactif<br>✅ Simulateur de crédit</div><div class="tip">💡 <b>Pour progresser :</b> reprenez chaque diapo, changez les valeurs, cassez le code exprès et lisez l\'erreur. C\'est comme ça qu\'on apprend !</div>'}
+];
+/* ============ V2 : thème VS Code, plan, 5 règles d'or, projet ============ */
+JX=JX.filter(function(r){return String(r[0]).indexOf('console')<0});
+JX.unshift([/^[A-Za-z]\w*\(\);?$/,"<b>Appel de fonction</b> : on lance le code de la fonction en écrivant son nom."]);
+function hlJs(c){return tok(c,RJ,function(m){
+ if(m[1])return sp('c',m[1]);if(m[2])return sp('s',m[2]);
+ if(m[3])return sp(/^(if|else|return|for|while)$/.test(m[3])?'kc':'k',m[3]);
+ if(m[4])return sp('n',m[4]);
+ if(m[5])return m[5][0]=='.'?'.'+sp('f',m[5].slice(1)):sp('f',m[5]);
+ if(m[6])return '.'+sp('o',m[6].slice(1));return sp('g',m[7])})}
+function hlCss(c){return c.split('\n').map(function(l){
+ var m,i=l.indexOf('{');
+ if(l.trim().indexOf('/*')==0)return sp('c',l);
+ if(i<0&&(m=l.match(/^(\s*)([\w-]+)(\s*:\s*)(.*)$/)))return esc(m[1])+sp('p',m[2])+esc(m[3])+tok(m[4],RV,function(q){return q[1]?sp('s',q[1]):q[4]?sp('f',q[4]):sp('n',q[0])});
+ if(i>-1)return sp('sel',l.slice(0,i))+esc(l.slice(i));
+ return esc(l)}).join('\n')}
+function cb(l,c,n){var nm={html:'index.html',css:'style.css',js:'script.js'};
+ return '<div class="vs"><div class="vh"><i></i><i></i><i></i><span>'+(n||nm[l])+'</span></div><pre class="cb">'+hl(c,l)+'</pre></div>'}
+function rl(n,t,col){return '<b style="color:'+col+'">'+n+' · '+t+'</b> — '}
+
+var SEC=['Comprendre','Préparer','Les bases',"5 règles d'or",'TP','Récap','Projet'];
+function X(o,sec,goal,ov){var r=Object.assign({},o,{sec:sec,goal:goal});if(ov)Object.assign(r,ov);return r}
+
+/* ----- Le projet : mini boutique (HTML + CSS + JS) ----- */
+function prod(n,nom,prix){return '    <div class="produit">\n      <span>'+nom+'<br><small>'+prix+' DH</small></span>\n      <div class="qte">\n        <button id="moins'+n+'">−</button>\n        <b id="q'+n+'">0</b>\n        <button id="plus'+n+'">+</button>\n      </div>\n    </div>\n'}
+var PH=H(`  <div class="page">
+    <div class="top">
+      <h1>🛍️ Ma Boutique</h1>
+      <button id="theme">🌙</button>
+    </div>
+
+    <p id="salut">Bonjour 👋 Entrez votre nom.</p>
+    <input id="nom" placeholder="Votre nom">
+
+    <h2>Produits</h2>
+`+prod(1,'🎧 Casque',200)+prod(2,'⌨️ Clavier',150)+prod(3,'🖱️ Souris',80)+`
+    <h2>Livraison</h2>
+    <input id="adresse" placeholder="Adresse">
+    <select id="ville">
+      <option>Rabat</option>
+      <option>Casablanca</option>
+      <option>Tanger</option>
+    </select>
+    <input id="promo" placeholder="Code promo (essayez PROMO10)">
+
+    <div class="total">
+      <p>Sous-total : <b id="sousTotal">0</b> DH</p>
+      <p>Livraison : <b id="livraison">0</b> DH</p>
+      <p id="infoRemise"></p>
+      <p>Total à payer : <b id="total">0</b> DH</p>
+    </div>
+
+    <button id="valider" class="gros">Valider la commande</button>
+    <p id="resultat"></p>
+  </div>`);
+var PC=`body {
+  font-family: system-ui, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 16px;
+  transition: background .3s;
+}
+.page {
+  max-width: 440px;
+  margin: 0 auto;
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15,23,42,.12);
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+h1 {
+  margin: 0;
+  color: #4f46e5;
+  font-size: 24px;
+}
+h2 {
+  font-size: 17px;
+  margin: 18px 0 8px;
+}
+input, select {
+  width: 100%;
+  padding: 9px;
+  margin-bottom: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+.produit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+.qte {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  background: #4f46e5;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.gros {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+}
+.total {
+  background: #eef2ff;
+  padding: 6px 14px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+#total {
+  font-size: 20px;
+  color: #4f46e5;
+}
+#resultat {
+  font-weight: bold;
+}
+body.sombre {
+  background: #0f172a;
+}
+body.sombre .page {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+body.sombre .produit {
+  background: #334155;
+}
+body.sombre .total {
+  background: #334155;
+}`;
+var PJ=`// ===== 1. Les données (variables) =====
+let q1 = 0;
+let q2 = 0;
+let q3 = 0;
+let prix1 = 200;
+let prix2 = 150;
+let prix3 = 80;
+let aPayer = 0;
+
+// ===== 2. Une fonction qui met tout à jour =====
+function afficher() {
+  document.querySelector("#q1").textContent = q1;
+  document.querySelector("#q2").textContent = q2;
+  document.querySelector("#q3").textContent = q3;
+
+  let sousTotal = q1 * prix1 + q2 * prix2 + q3 * prix3;
+  let remise = 0;
+  let code = document.querySelector("#promo").value;
+
+  if (code === "PROMO10") {
+    remise = sousTotal * 0.1;
+    document.querySelector("#infoRemise").textContent = "Code promo : -10% ✅";
+  } else {
+    document.querySelector("#infoRemise").textContent = "";
+  }
+
+  let livraison = 30;
+  if (sousTotal > 500 || sousTotal === 0) {
+    livraison = 0;
+  }
+
+  aPayer = sousTotal - remise + livraison;
+
+  document.querySelector("#sousTotal").textContent = sousTotal;
+  document.querySelector("#livraison").textContent = livraison;
+  document.querySelector("#total").textContent = aPayer;
+}
+
+// ===== 3. Les boutons + et - =====
+document.querySelector("#plus1").addEventListener("click", function () {
+  q1 = q1 + 1;
+  afficher();
+});
+document.querySelector("#moins1").addEventListener("click", function () {
+  if (q1 > 0) {
+    q1 = q1 - 1;
+  }
+  afficher();
+});
+document.querySelector("#plus2").addEventListener("click", function () {
+  q2 = q2 + 1;
+  afficher();
+});
+document.querySelector("#moins2").addEventListener("click", function () {
+  if (q2 > 0) {
+    q2 = q2 - 1;
+  }
+  afficher();
+});
+document.querySelector("#plus3").addEventListener("click", function () {
+  q3 = q3 + 1;
+  afficher();
+});
+document.querySelector("#moins3").addEventListener("click", function () {
+  if (q3 > 0) {
+    q3 = q3 - 1;
+  }
+  afficher();
+});
+
+// ===== 4. Le nom, le code promo, le thème =====
+document.querySelector("#nom").addEventListener("input", function () {
+  let nom = document.querySelector("#nom").value;
+  document.querySelector("#salut").textContent = "Bonjour " + nom + " 👋";
+});
+document.querySelector("#promo").addEventListener("input", function () {
+  afficher();
+});
+document.querySelector("#theme").addEventListener("click", function () {
+  document.body.classList.toggle("sombre");
+});
+
+// ===== 5. Valider la commande =====
+document.querySelector("#valider").addEventListener("click", function () {
+  let nom = document.querySelector("#nom").value;
+  let adresse = document.querySelector("#adresse").value;
+  let ville = document.querySelector("#ville").value;
+  let resultat = document.querySelector("#resultat");
+
+  if (nom === "") {
+    resultat.textContent = "❌ Commande non validée : entrez votre nom.";
+    resultat.style.color = "red";
+  } else if (aPayer === 0) {
+    resultat.textContent = "❌ Commande non validée : le panier est vide.";
+    resultat.style.color = "red";
+  } else if (adresse === "") {
+    resultat.textContent = "❌ Commande non validée : adresse manquante.";
+    resultat.style.color = "red";
+  } else {
+    resultat.textContent = "✅ Merci " + nom + " ! Commande validée. Livraison à " + adresse + " (" + ville + ") : " + aPayer + " DH.";
+    resultat.style.color = "green";
+  }
+});
+
+afficher();`;
+var PROJ={h:PH,css:PC,c:PJ};
+
+/* ----- Diapositives (38) ----- */
+var S=[
+/* 1 */ {hero:1,tag:"Séance TP · HTML + CSS + JavaScript",t:"JavaScript séance 1 :",p:"Pr Hanae Belmajdoub"},
+
+/* 2 */ X({steps:1,tag:"Plan",t:"Le plan de la séance",
+items:[`<b>Comprendre</b> : à quoi sert JavaScript ?`,`<b>Préparer</b> : créer et relier les 3 fichiers`,`<b>Les bases</b> : variables, calculs, fonctions`,`<b>5 règles d'or</b> : cibler, écouter, récupérer, décider, modifier`,`<b>TP guidé</b> : 3 exercices à compléter`,`<b>Récap</b> : ce qu'il faut retenir`,`<b>Projet final</b> : une mini boutique en ligne`],
+side:`<div class="box"><h4>🎓 À la fin, vous saurez</h4><p>✅ Relier un fichier JavaScript à une page<br>✅ Lire ce que l'utilisateur tape<br>✅ Faire un calcul automatique<br>✅ Choisir entre deux cas (if / else)<br>✅ Changer textes et couleurs en direct<br>✅ Construire une vraie mini boutique</p></div><div class="tip">💡 Chaque diapo commence par <b>🎯 ce qu'on va faire</b>. Vous pouvez modifier le code et <b>cliquer sur une ligne</b> pour avoir son explication.</div>`},-1,"Voici le chemin que nous allons suivre ensemble."),
+
+/* 3 */ X({demo:1,tag:"Objectif",t:"Voici ce que vous allez construire",
+pts:[`<b>Testez-la</b> : c'est une vraie page !`,`Tout le code sera expliqué`],
+h:`<div class="box"><h4>🛍️ Une mini boutique en ligne</h4><p>Une seule page, 3 fichiers : <b>HTML + CSS + JavaScript</b>.</p></div>`
++box('Ce que le site sait faire','<p>👤 Saluer le client quand il tape son nom<br>🛒 Ajouter / retirer des produits<br>🧮 Calculer le total automatiquement<br>🏷️ Appliquer un code promo<br>📦 Livraison gratuite au-dessus de 500 DH<br>✅ Valider ou refuser la commande<br>🌙 Changer de thème</p>',.1)
++`<div class="tip">🎯 À la fin de la séance, vous comprendrez <b>chaque ligne</b> de ce site.</div>`},-1,"Voir où on va avant de commencer."),
+
+/* 4 */ X(O[1],0,"Comprendre le rôle de chaque langage."),
+/* 5 */ X(O[2],0,"Voir à quoi sert JavaScript dans la vraie vie."),
+
+/* 6 */ X(O[3],1,"Créer l'espace de travail : 3 fichiers dans un dossier."),
+/* 7 */ X(O[4],1,"Dire à la page : « utilise mon fichier JavaScript »."),
+
+/* 8 */ X({tag:"Lire un code",t:"Les symboles à reconnaître",
+pts:[`<b>;</b> fin d'une ligne`,`<b>{ }</b> un bloc`,`<b>( )</b> ce qu'on donne`,`<b>" "</b> un texte`],
+h:`<div class="c2"><div>`+an('js',[['let total = 5;','Le <b>;</b> termine une instruction, comme un point à la fin d\'une phrase.'],['// Une note','<b>//</b> : un commentaire pour les humains, le navigateur l\'ignore.'],['function direBonjour() {\n  ...\n}','Les <b>accolades { }</b> entourent un <b>bloc</b> de code.'],['alert("Salut");','Les <b>parenthèses ( )</b> contiennent ce qu\'on donne à l\'action.'],['"Bonjour"','Les <b>guillemets</b> indiquent un <b>texte</b>.'],['document.querySelector','Le <b>point</b> veut dire « dans » : le querySelector <b>de</b> document.']])
++`</div><div><div class="tip">📖 <b>Lire du JavaScript, c'est comme lire une phrase :</b> verbe (l'action) + complément (sur quoi) + point (;).</div><div class="tip">⚠️ JavaScript distingue les <b>majuscules</b> des <b>minuscules</b> : <code>querySelector</code> ≠ <code>queryselector</code>.</div></div></div>`},2,"Apprendre à lire un code JavaScript."),
+
+/* 9 */ X(O[6],2,"Apprendre à ranger des informations."),
+/* 10 */ X(O[7],2,"Voir une variable changer le texte de la page."),
+/* 11 */ X(O[8],2,"Faire un calcul avec ce que l'utilisateur tape."),
+/* 12 */ X(O[9],2,"Apprendre à écrire un bloc de code réutilisable."),
+/* 13 */ X(O[10],2,"Réutiliser la même fonction plusieurs fois."),
+
+/* 14 */ X({tag:"Vue d'ensemble",t:"Les 5 règles d'or d'un site dynamique",
+h:`<div class="flow"><b>1 Cibler</b>→<b>2 Écouter</b>→<b>3 Récupérer</b>→<b>4 Décider</b>→<b>5 Modifier</b></div><div class="cards">`
++[['1','Cibler','let bouton = document.querySelector("#btn");','Trouver l\'élément grâce à son <b>id</b>.'],['2','Écouter','bouton.addEventListener("click", function () {\n  ...\n});','Dire : <b>quand</b> on clique, exécute ce code.'],['3','Récupérer','let nom = champ.value;','Lire ce que l\'utilisateur a <b>tapé</b>.'],['4','Décider','if (age >= 18) {\n  ...\n} else {\n  ...\n}','Choisir entre <b>deux cas</b>.'],['5','Modifier','texte.textContent = "Validé !";\ntexte.style.color = "green";','Changer le <b>texte</b> ou la <b>couleur</b>.']].map(function(r,n){return '<div class="box" style="animation-delay:'+n*.08+'s"><em class="nb">'+r[0]+'</em> <b style="font-size:18px">'+r[1]+'</b>'+cb('js',r[2])+'<p>'+r[3]+'</p></div>'}).join('')
++`</div><div class="tip">⭐ Presque <b>tous</b> les sites dynamiques suivent ces 5 réflexes. On les voit un par un.</div>`},3,"Découvrir les 5 réflexes de tout site dynamique."),
+
+/* 15 */ X({tag:"Règle 1 · Cibler",t:"Cibler : retrouver un élément de la page",
+pts:[`<b>#</b> pour un id`,`<b>.</b> pour une classe`,`Rien pour une balise`],
+h:`<div class="c2"><div>`+box('Dans le HTML : on donne un nom (id)',cb('html','<button id="valider">Valider</button>\n<p id="message"></p>\n<input class="champ">'))+box('Dans le JS : on retrouve l\'élément',cb('js','document.querySelector("#valider");\ndocument.querySelector("#message");\ndocument.querySelector(".champ");\ndocument.querySelector("h1");'),.1)
++`</div><div>`+box('Comment écrire le nom ?',tbl(['Dans le HTML','Dans le JS'],[['<code>id="valider"</code>','<code>"#valider"</code>'],['<code>class="champ"</code>','<code>".champ"</code>'],['<code>&lt;h1&gt;</code>','<code>"h1"</code>']]))
++`<div class="tip">📞 Un <b>id</b> est comme un <b>numéro de téléphone</b> : il est unique. C'est le moyen le plus sûr de retrouver un élément.</div></div></div>`},3,"Règle 1 : retrouver un élément de la page."),
+
+/* 16 */ X(O[13],3,"Règle 2 : réagir à une action de l'utilisateur.",{tag:"Règle 2 · Écouter",t:"Écouter : réagir à un événement"}),
+/* 17 */ X(O[14],3,"Voir un site réagir en direct.",{tag:"Règle 2 · Exemple"}),
+
+/* 18 */ X({tag:"Règle 3 · Récupérer",t:"Récupérer : lire ce que l'utilisateur a tapé",tab:'js',
+pts:[`<b>.value</b> = ce qui est tapé`,`C'est toujours du <b>texte</b>`,`Tapez un prénom puis cliquez`],
+h:H('  <div class="carte">\n    <h2>Votre prénom</h2>\n    <input id="nom" placeholder="Ex : Sara">\n    <button id="valider">Valider</button>\n    <p id="resultat" style="font-size:18px;font-weight:bold;color:#4f46e5"></p>\n  </div>'),css:CC,
+c:`let bouton = document.querySelector("#valider");
+
+bouton.addEventListener("click", function () {
+  // Récupérer : on lit ce qui est tapé
+  let nom = document.querySelector("#nom").value;
+
+  // Modifier : on l'affiche
+  document.querySelector("#resultat").textContent = "Vous avez tapé : " + nom;
+});`},3,"Règle 3 : lire ce que l'utilisateur a tapé."),
+
+/* 19 */ X({tag:"Attention",t:"Le piège n°1 : texte ou nombre ?",
+pts:[`Un champ donne <b>toujours du texte</b>`,`<b>Number()</b> le transforme en nombre`],
+h:`<div class="c2"><div>`+cb('js','let a = "3";\nlet b = "4";\n\n// Textes collés :\nlet faux = a + b;       // "34"\n\n// Vrais nombres :\nlet juste = Number(a) + Number(b);   // 7')
++`<div class="tip">🧠 Un champ <code>input</code> renvoie <b>toujours</b> du texte, même si vous tapez 3. Pour calculer : <b>Number(…)</b>.</div></div><div>`
++box('💬 Avec des textes',`<p>"3" + "4" donne <b>"34"</b> (collé)</p>`)+box('🔢 Avec des nombres',`<p>3 + 4 donne <b>7</b> (calculé)</p>`,.1)+box('✅ Le bon réflexe',cb('js','let prix = Number(champ.value);'),.2)+`</div></div>`},3,"Éviter l'erreur n°1 des débutants."),
+
+/* 20 */ X(O[11],3,"Règle 4 : faire choisir le site entre deux cas.",{tag:"Règle 4 · Décider",t:"Décider : if / else"}),
+/* 21 */ X(O[12],3,"Autoriser ou refuser selon l'âge.",{tag:"Règle 4 · Exemple"}),
+/* 22 */ X(O[15],3,"Règle 5 : changer ce qui est affiché.",{tag:"Règle 5 · Modifier"}),
+/* 23 */ X(O[16],3,"Changer tout le look du site avec 3 lignes de JS.",{tag:"Règle 5 · Exemple"}),
+
+/* 24 */ X({tag:"Synthèse",t:"La recette complète : les 5 règles ensemble",
+pts:[`Un seul script, <b>5 règles</b>`,`Chaque ligne a un rôle`],
+h:`<div class="c2"><div>`+an('js',[['let message = document.querySelector("#message");',rl(1,'Cibler','#2563eb')+'on retrouve le paragraphe.'],['document.querySelector("#valider").addEventListener("click", function () {',rl(2,'Écouter','#7c3aed')+'quand on clique sur Valider…'],['  let age = Number(document.querySelector("#age").value);',rl(3,'Récupérer','#d97706')+'on lit l\'âge tapé.'],['  if (age >= 18) {',rl(4,'Décider','#db2777')+'SI majeur…'],['    message.textContent = "Bienvenue !";',rl(5,'Modifier','#059669')+'on affiche un message.'],['  } else {','SINON…'],['    message.textContent = "Accès refusé";',rl(5,'Modifier','#059669')+'autre message.'],['  }\n});','On ferme tout.']])
++`</div><div>`+box('🧩 Retenez le schéma','<p>Cibler → Écouter → Récupérer → Décider → Modifier</p><p>C\'est <b>le même schéma</b> pour un formulaire, un panier, un quiz…</p>')+`<div class="tip">🚀 Au TP, vous allez compléter exactement ce schéma.</div></div></div>`},3,"Voir les 5 règles ensemble dans un seul script."),
+
+/* 25 */ X(O[19],4,"Savoir corriger ses erreurs avant le TP."),
+/* 26 */ X(O[20],4,"Appliquer les règles 1, 2, 3 : calculer un total."),
+/* 27 */ X(O[21],4,"Appliquer la règle 4 : décider d'une remise."),
+/* 28 */ X(O[22],4,"Combiner décider et modifier : valider un paiement."),
+/* 29 */ X(O[23],4,"Comparer avec votre solution.",{last:0}),
+
+/* 30 */ X({tag:"Récap 1/2",t:"Les 5 règles d'or à retenir",
+h:`<div class="c2"><div>`+an('js',[['document.querySelector("#id")',rl(1,'Cibler','#2563eb')+'trouver l\'élément.'],['bouton.addEventListener("click", function () { … });',rl(2,'Écouter','#7c3aed')+'attendre l\'action.'],['champ.value',rl(3,'Récupérer','#d97706')+'lire ce qui est tapé (texte !).'],['if (…) { … } else { … }',rl(4,'Décider','#db2777')+'choisir entre deux cas.'],['element.textContent = "…";',rl(5,'Modifier','#059669')+'changer le texte, la couleur, la classe.']])
++`</div><div>`+box('Les 3 outils de soutien','<p>📦 <b>let</b> : ranger une valeur<br>🍳 <b>function</b> : une recette réutilisable<br>🔢 <b>Number()</b> : texte → nombre</p>')+`<div class="tip">✅ Si vous retenez <b>ces 5 phrases</b>, vous pouvez déjà rendre n'importe quelle page dynamique.</div></div></div>`},5,"Revoir l'essentiel en 30 secondes."),
+
+/* 31 */ X({tag:"Récap 2/2",t:"Le mini-dictionnaire du débutant",
+h:box('',tbl(['Mot','Veut dire','Exemple'],[
+['<b>let</b>','créer une variable (une boîte)',ic('js','let prix = 100;')],
+['<b>function</b>','créer une recette réutilisable',ic('js','function afficher() { }')],
+['<b>if / else</b>','SI / SINON',ic('js','if (age >= 18) { }')],
+['<b>===</b>','est égal à (comparer)',ic('js','nom === ""')],
+['<b>querySelector</b>','trouver un élément',ic('js','document.querySelector("#btn")')],
+['<b>addEventListener</b>','écouter un événement',ic('js','btn.addEventListener("click", …)')],
+['<b>.value</b>','ce que l\'utilisateur a tapé',ic('js','champ.value')],
+['<b>Number()</b>','transformer en nombre',ic('js','Number(champ.value)')],
+['<b>.textContent</b>','changer le texte',ic('js','titre.textContent = "Salut"')],
+['<b>.style</b>','changer un style',ic('js','titre.style.color = "red"')],
+['<b>classList.toggle</b>','ajouter / enlever une classe CSS',ic('js','body.classList.toggle("sombre")')]]))},5,"Garder les mots clés sous les yeux."),
+
+/* 32 */ X({steps:1,tag:"Projet · Cahier des charges",t:"Mini-projet : une boutique en ligne",
+items:[`Saisir son <b>nom</b> → message de bienvenue en direct`,`<b>Ajouter / retirer</b> des produits (+ et −)`,`Voir le <b>total</b> se recalculer tout seul`,`Appliquer un <b>code promo</b> (PROMO10)`,`<b>Livraison gratuite</b> au-dessus de 500 DH`,`Saisir l'<b>adresse</b> et choisir la <b>ville</b>`,`<b>Valider</b> : ✅ commande validée ou ❌ non validée`,`Changer le <b>thème</b> (clair / sombre)`],
+side:`<div class="tree">📁 boutique<br>&nbsp;&nbsp;├─ 📄 index.html<br>&nbsp;&nbsp;├─ 🎨 style.css<br>&nbsp;&nbsp;└─ ⚡ script.js</div><div class="tip">🧰 <b>Techniques utilisées :</b> variables · fonction · if / else · événements click et input · .value · .textContent · .style · classList.toggle</div>`},6,"Lire le cahier des charges : ce que le site doit faire."),
+
+/* 33 */ X({demo:1,tag:"Projet · Démo",t:"Testez la boutique comme un client",
+pts:[`Essayez <b>tous</b> les cas`,`Même un client « difficile » 😉`],
+h:box('📝 Scénarios à tester',`<p><b>1.</b> Cliquez sur « Valider » tout de suite → ❌ nom manquant<br><b>2.</b> Tapez un nom → « Bonjour … 👋 » en direct<br><b>3.</b> Ajoutez 2 casques (+) → le total change<br><b>4.</b> Tapez <b>PROMO10</b> → −10 %<br><b>5.</b> Dépassez 500 DH → livraison gratuite<br><b>6.</b> Remplissez l'adresse → Valider → ✅<br><b>7.</b> Cliquez sur 🌙 → thème sombre</p>`)
++`<div class="tip">🎯 Chaque scénario correspond à <b>une règle d'or</b>. Voyons le code juste après.</div>`},6,"Utiliser le site fini avant d'étudier son code."),
+
+/* 34 */ X({tag:"Projet · Fichier 1/3",t:"Le HTML : la structure de la boutique",tab:'html',h:PH,css:PC,c:PJ,
+pts:[`Chaque élément important a un <b>id</b>`,`<b>q1, q2, q3</b> : les quantités`,`<b>plus1 / moins1</b> : les boutons`],},6,"Voir comment la page est construite (cliquez sur les lignes)."),
+/* 35 */ X({tag:"Projet · Fichier 2/3",t:"Le CSS : le design de la boutique",tab:'css',h:PH,css:PC,c:PJ,
+pts:[`<b>.page</b> : la carte blanche centrée`,`<b>flex</b> : aligne nom, prix, boutons`,`<b>body.sombre</b> : le thème sombre`],},6,"Voir comment la page est décorée."),
+/* 36 */ X({tag:"Projet · Fichier 3/3",t:"Le JavaScript : le cerveau de la boutique",tab:'js',h:PH,css:PC,c:PJ,
+pts:[`<b>1.</b> Variables`,`<b>2.</b> Fonction afficher()`,`<b>3.</b> Boutons + et −`,`<b>4.</b> Nom, promo, thème`,`<b>5.</b> Validation`],},6,"Lire le script section par section : ses 5 parties."),
+
+/* 37 */ X({tag:"Projet · Bilan",t:"Où sont les 5 règles d'or dans le projet ?",
+h:box('',tbl(['Règle','Dans la boutique','Effet'],[
+[`<b style="color:#2563eb">1 · Cibler</b>`,ic('js','document.querySelector("#plus1")'),'trouve le bouton +, le champ nom, le total…'],
+[`<b style="color:#7c3aed">2 · Écouter</b>`,ic('js','addEventListener("click", …)'),'réagit au clic (+, −, valider) et à la frappe (nom, promo)'],
+[`<b style="color:#d97706">3 · Récupérer</b>`,ic('js','document.querySelector("#adresse").value'),'lit le nom, l\'adresse, la ville, le code promo'],
+[`<b style="color:#db2777">4 · Décider</b>`,ic('js','if (nom === "") { … }'),'remise, livraison gratuite, commande validée ou non'],
+[`<b style="color:#059669">5 · Modifier</b>`,ic('js','resultat.style.color = "green";'),'total, messages colorés, thème sombre'],
+['<b>+ Fonction</b>',ic('js','afficher();'),'recalcule tout, utilisée 8 fois : moins de code !']]))
++`<div class="tip">🏆 Vous venez de lire un <b>vrai programme</b> : il n'utilise que ce que vous avez appris aujourd'hui.</div>`},6,"Relier chaque règle d'or à une ligne du projet."),
+
+/* 38 */ X({steps:1,last:1,tag:"Défis",t:"Bravo ! À vous d'améliorer la boutique",
+items:[`Ajouter un <b>4ᵉ produit</b> (📱 Téléphone, 1200 DH)`,`Ajouter un 2ᵉ code promo <b>SOLDES20</b> (−20 %)`,`Refuser une adresse de <b>moins de 5 lettres</b>`,`Afficher le <b>nombre total d'articles</b>`,`Changer les <b>couleurs</b> de la boutique dans le CSS`],
+side:`<div class="tree">🎉 <b>Félicitations !</b><br>Vous savez :<br>✅ relier HTML, CSS et JS<br>✅ lire, décider, calculer<br>✅ modifier une page en direct</div><div class="tip">💡 <b>Pour progresser :</b> modifiez le code de la boutique, cassez-le exprès, lisez le bandeau rouge ⚠ et corrigez. C'est comme ça qu'on apprend !</div>`},6,"Aller plus loin : 5 défis à relever.")
+];
+S.forEach(function(s){s.h0=s.h;s.css0=s.css;s.c0=s.c});
+
+
+
+/* ============ Aperçu ============ */
+var ERR='<scr'+'ipt>window.onerror=function(m){var d=document.createElement("div");d.style.cssText="position:fixed;left:0;right:0;bottom:0;background:#fee2e2;color:#991b1b;padding:8px 12px;font:13px monospace;z-index:99";d.textContent="⚠ Erreur JavaScript : "+m;document.body.appendChild(d)}<\/script>';
+function build(s){
+  var d=s.h.replace(/<link[^>]*style\.css[^>]*>/i,function(){return '<style>'+s.css+'</style>'});
+  d=d.replace(/<script[^>]*src=["']script\.js["'][^>]*>\s*<\/script>/i,function(){return '<scr'+'ipt>'+s.c+'<\/script>'});
+  return /<head>/i.test(d)?d.replace(/<head>/i,function(){return '<head>'+ERR}):ERR+d}
+
+/* ============ Affichage ============ */
+var i=0,hd=document.getElementById('hd'),mn=document.getElementById('main'),$=function(x){return document.getElementById(x)};
+var LG={html:'html',css:'css',js:'js'},FN={html:'index.html',css:'style.css',js:'script.js'};
+function confetti(){var c=['#4f46e5','#db2777','#f59e0b','#10b981','#38bdf8'];for(var k=0;k<44;k++){var e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'vw';e.style.background=c[k%5];e.style.animationDelay=Math.random()*.8+'s';e.style.animationDuration=2+Math.random()*1.8+'s';document.body.appendChild(e);setTimeout(function(x){x.remove()},4800,e)}}
+function render(){
+  var s=S[i];
+  $('pg').style.width=((i+1)/S.length*100)+'%';
+  $('ct').textContent='Diapo '+(i+1)+' / '+S.length;
+  $('pv').disabled=i==0;$('nx').disabled=i==S.length-1;
+  if(s.hero){hd.innerHTML='';
+    mn.innerHTML='<div class="hero"><i class="blob b1"></i><i class="blob b2"></i><span class="tag anim">'+s.tag+'</span><h1 class="anim" style="animation-delay:.1s">'+s.t+'</h1><p class="anim" style="animation-delay:.2s">'+s.p+'</p><button class="anim" style="animation-delay:.3s" onclick="go(1)">Commencer →</button></div>';return}
+  hd.innerHTML='<span class="tag anim">'+s.tag+'</span><h1 class="anim">'+s.t+'</h1>'+(s.pts?'<div class="pts">'+s.pts.map(function(x,n){return '<span style="animation-delay:'+(.15+n*.07)+'s">'+x+'</span>'}).join('')+'</div>':'');
+  if(s.steps){
+    mn.innerHTML='<div class="steps"><div>'+s.items.map(function(x,n){return '<div class="st" style="animation-delay:'+n*.08+'s"><em>'+(n+1)+'</em><span>'+x+'</span></div>'}).join('')+'</div><div>'+s.side+'</div></div>';return}
+  if(s.c===undefined){mn.innerHTML='<div class="body anim">'+s.h+'</div>';return}
+  mn.innerHTML='<div class="work anim"><div class="pane"><div class="tabs">'+['html','css','js'].map(function(t){return '<button class="tab" data-t="'+t+'">'+FN[t]+'</button>'}).join('')+'</div><div class="edw"><pre id="hl"></pre><textarea id="ed" spellcheck="false" wrap="off"></textarea></div><div class="ex hint" id="ex"></div></div><div class="pane" id="pp"><h3>Aperçu du site <a id="rs">↺ réinitialiser</a></h3><iframe id="pr" title="Aperçu"></iframe></div></div>';
+  var ed=$('ed'),pre=$('hl'),pr=$('pr'),ex=$('ex'),tab=s.tab||'js',tm,KEY={html:'h',css:'css',js:'c'},HINT='👆 <b>Cliquez sur une ligne du code</b> : l\'explication apparaît ici.';
+  function paint(){pre.innerHTML=hl(ed.value,LG[tab])+'\n';pre.scrollTop=ed.scrollTop;pre.scrollLeft=ed.scrollLeft}
+  function up(){clearTimeout(tm);tm=setTimeout(function(){pr.srcdoc=build(s);var p=$('pp');p.classList.remove('pulse');void p.offsetWidth;p.classList.add('pulse')},180)}
+  function setTab(t){tab=t;ed.value=s[KEY[t]];ed.scrollTop=0;paint();document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t==t)});ex.className='ex hint';ex.innerHTML=HINT}
+  function explain(){var f=tab=='html'?exHtml:tab=='css'?exCss:exJs,r=f(ed.value,ed.selectionStart);if(r){ex.className='ex';ex.innerHTML='<div>'+r+'</div>'}}
+  document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){setTab(b.dataset.t)}});
+  ed.addEventListener('input',function(){s[KEY[tab]]=ed.value;paint();up()});
+  ed.addEventListener('scroll',function(){pre.scrollTop=ed.scrollTop;pre.scrollLeft=ed.scrollLeft});
+  ed.addEventListener('click',explain);
+  ed.addEventListener('keyup',function(e){if(e.key.indexOf('Arrow')==0||e.key=='Home'||e.key=='End')explain()});
+  ed.addEventListener('keydown',function(e){if(e.key==='Tab'){e.preventDefault();ed.setRangeText('  ',ed.selectionStart,ed.selectionEnd,'end');ed.dispatchEvent(new Event('input'))}});
+  $('rs').onclick=function(){s.h=s.h0;s.css=s.css0;s.c=s.c0;ed.value=s[KEY[tab]];paint();up()};
+  setTab(tab);pr.srcdoc=build(s);
+  if(s.last)setTimeout(confetti,700);
+}
+function go(d){var n=i+d;if(n>=0&&n<S.length){i=n;render()}}
+$('pv').onclick=function(){go(-1)};$('nx').onclick=function(){go(1)};
+document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);
+  if(e.key==='f'&&document.documentElement.requestFullscreen)document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+});
+
+function render(){
+  var s=S[i];
+  $('pg').style.width=((i+1)/S.length*100)+'%';
+  $('ct').textContent='Diapo '+(i+1)+' / '+S.length;
+  $('pv').disabled=i==0;$('nx').disabled=i==S.length-1;
+  if(s.hero){hd.innerHTML='';
+    mn.innerHTML='<div class="hero"><i class="blob b1"></i><i class="blob b2"></i><span class="tag anim">'+s.tag+'</span><h1 class="anim" style="animation-delay:.1s">'+s.t+'</h1><p class="anim" style="animation-delay:.2s">'+s.p+'</p><button class="anim" style="animation-delay:.3s" onclick="go(1)">Commencer →</button></div>';return}
+  var st=SEC.map(function(x,n){return '<span class="sc'+(n==s.sec?' on':n<s.sec?' ok':'')+'">'+(n<s.sec?'✓ ':(n+1)+'. ')+x+'</span>'}).join('');
+  hd.innerHTML='<div class="secs">'+st+'</div><h1 class="anim">'+s.t+'</h1><div class="goal"><span class="tag">'+s.tag+'</span>'+(s.goal?'<span>🎯 '+s.goal+'</span>':'')+'</div>'+(s.pts?'<div class="pts">'+s.pts.map(function(x,n){return '<span style="animation-delay:'+(.15+n*.07)+'s">'+x+'</span>'}).join('')+'</div>':'');
+  if(s.steps){
+    mn.innerHTML='<div class="steps"><div>'+s.items.map(function(x,n){return '<div class="st" style="animation-delay:'+n*.08+'s"><em>'+(n+1)+'</em><span>'+x+'</span></div>'}).join('')+'</div><div>'+s.side+'</div></div>';
+    if(s.last)setTimeout(confetti,600);return}
+  if(s.demo){
+    mn.innerHTML='<div class="work anim"><div class="body">'+s.h+'</div><div class="pane" id="pp"><h3>🛍️ La boutique en direct</h3><iframe id="pr" title="Démo"></iframe></div></div>';
+    $('pr').srcdoc=build(PROJ);return}
+  if(s.c===undefined){mn.innerHTML='<div class="body anim">'+s.h+'</div>';return}
+  mn.innerHTML='<div class="work anim"><div class="pane"><div class="tabs">'+['html','css','js'].map(function(t){return '<button class="tab" data-t="'+t+'">'+FN[t]+'</button>'}).join('')+'</div><div class="edw"><pre id="hl"></pre><textarea id="ed" spellcheck="false" wrap="off"></textarea></div><div class="ex hint" id="ex"></div></div><div class="pane" id="pp"><h3>Aperçu du site <a id="rs">↺ réinitialiser</a></h3><iframe id="pr" title="Aperçu"></iframe></div></div>';
+  var ed=$('ed'),pre=$('hl'),pr=$('pr'),ex=$('ex'),tab=s.tab||'js',tm,KEY={html:'h',css:'css',js:'c'},HINT='👆 <b>Cliquez sur une ligne du code</b> : l\'explication apparaît ici.';
+  function paint(){pre.innerHTML=hl(ed.value,LG[tab])+'\n';pre.scrollTop=ed.scrollTop;pre.scrollLeft=ed.scrollLeft}
+  function up(){clearTimeout(tm);tm=setTimeout(function(){pr.srcdoc=build(s);var p=$('pp');p.classList.remove('pulse');void p.offsetWidth;p.classList.add('pulse')},180)}
+  function setTab(t){tab=t;ed.value=s[KEY[t]];ed.scrollTop=0;paint();document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t==t)});ex.className='ex hint';ex.innerHTML=HINT}
+  function explain(){var f=tab=='html'?exHtml:tab=='css'?exCss:exJs,r=f(ed.value,ed.selectionStart);if(r){ex.className='ex';ex.innerHTML='<div>'+r+'</div>'}}
+  document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){setTab(b.dataset.t)}});
+  ed.addEventListener('input',function(){s[KEY[tab]]=ed.value;paint();up()});
+  ed.addEventListener('scroll',function(){pre.scrollTop=ed.scrollTop;pre.scrollLeft=ed.scrollLeft});
+  ed.addEventListener('click',explain);
+  ed.addEventListener('keyup',function(e){if(e.key.indexOf('Arrow')==0||e.key=='Home'||e.key=='End')explain()});
+  ed.addEventListener('keydown',function(e){if(e.key==='Tab'){e.preventDefault();ed.setRangeText('  ',ed.selectionStart,ed.selectionEnd,'end');ed.dispatchEvent(new Event('input'))}});
+  $('rs').onclick=function(){s.h=s.h0;s.css=s.css0;s.c=s.c0;ed.value=s[KEY[tab]];paint();up()};
+  setTab(tab);pr.srcdoc=build(s);
+}
+
+render();
+</script>
+</body>
+</html>
